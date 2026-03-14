@@ -1,0 +1,13 @@
+.env
+llm_config.json
+audit.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.coverage
+*.log
+dist/
+build/
+.venv/
+venv/

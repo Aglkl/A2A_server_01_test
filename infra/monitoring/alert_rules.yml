@@ -1,0 +1,32 @@
+groups:
+  - name: operator_hub_alerts
+    rules:
+      - alert: OperatorHubHighErrorRate
+        expr: |
+          (rate(operator_hub_errors_total[5m]) / rate(operator_hub_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Operator_Hub 5xx 错误率过高"
+          description: "过去 5 分钟 5xx 错误率超过 5%"
+
+      - alert: OperatorHubSlowRequests
+        expr: |
+          rate(operator_hub_slow_requests_total[5m]) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Operator_Hub 慢请求增多"
+          description: "过去 5 分钟慢请求速率超过 1 req/min"
+
+      - alert: OperatorHubNoTraffic
+        expr: |
+          rate(operator_hub_requests_total[5m]) == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Operator_Hub 无请求流量"
+          description: "超过 10 分钟未接收到任何请求"

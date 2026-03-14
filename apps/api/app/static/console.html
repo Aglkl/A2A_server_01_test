@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Operator_Hub 运营控制台</title>
+    <link rel="stylesheet" href="/static/console.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">OH</div>
+          <div>
+            <h1>Operator_Hub</h1>
+            <p>运营控制中心</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-view="overview">概览</button>
+          <button class="nav-item" data-view="tasks">任务</button>
+          <button class="nav-item" data-view="approvals">审批</button>
+          <button class="nav-item" data-view="reports">报告</button>
+          <button class="nav-item" data-view="providers">工具健康</button>
+          <button class="nav-item" data-view="settings">设置</button>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <div>
+            <h2 id="viewTitle">概览</h2>
+            <p id="viewDesc">系统状态与快捷操作。</p>
+          </div>
+          <div class="top-actions">
+            <button id="refreshOverview">刷新</button>
+          </div>
+        </header>
+
+        <main class="views">
+          <section class="view active" id="view-overview">
+            <div class="grid two">
+              <div class="card">
+                <h3>服务健康</h3>
+                <div class="status-row">
+                  <span class="label">状态</span>
+                  <span id="healthStatus" class="badge">unknown</span>
+                </div>
+                <div class="status-row">
+                  <span class="label">存储</span>
+                  <span id="healthStorage">-</span>
+                </div>
+                <div class="status-row">
+                  <span class="label">队列</span>
+                  <span id="healthQueue">-</span>
+                </div>
+                <div id="healthMeta" class="kv-list"></div>
+                <details class="raw">
+                  <summary>原始数据</summary>
+                  <pre id="healthOutput" class="output"></pre>
+                </details>
+              </div>
+              <div class="card">
+                <h3>指标快照</h3>
+                <div class="status-row">
+                  <span class="label">请求总数</span>
+                  <span id="metricsRequests">-</span>
+                </div>
+                <div class="status-row">
+                  <span class="label">错误总数</span>
+                  <span id="metricsErrors">-</span>
+                </div>
+                <div class="status-row">
+                  <span class="label">慢请求</span>
+                  <span id="metricsSlow">-</span>
+                </div>
+                <pre id="metricsOutput" class="output"></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-tasks">
+            <div class="card">
+              <h3>创建任务</h3>
+              <div class="grid three">
+                <div>
+                  <label>租户 ID</label>
+                  <input id="taskTenant" placeholder="tenant_a" />
+                </div>
+                <div>
+                  <label>标题</label>
+                  <input id="taskTitle" placeholder="日报" />
+                </div>
+                <div>
+                  <label>目标</label>
+                  <input id="taskGoal" placeholder="生成近7天经营分析报告" />
+                </div>
+                <div>
+                  <label>店铺 ID</label>
+                  <input id="taskShop" placeholder="shop_demo" />
+                </div>
+                <div>
+                  <label>时间范围</label>
+                  <input id="taskRange" placeholder="7d" />
+                </div>
+                <div class="checkbox">
+                  <label>
+                    <input type="checkbox" id="taskApproval" />
+                    需要审批
+                  </label>
+                </div>
+              </div>
+              <div class="actions">
+                <button id="createTaskBtn">创建任务</button>
+              </div>
+              <div id="createTaskSummary" class="panel-list"></div>
+              <details class="raw">
+                <summary>原始数据</summary>
+                <pre id="createTaskOutput" class="output"></pre>
+              </details>
+            </div>
+
+            <div class="card">
+              <h3>任务操作</h3>
+              <div class="grid two">
+                <div>
+                  <label>任务 ID</label>
+                  <input id="taskId" placeholder="task_xxx" />
+                </div>
+                <div>
+                  <label>操作者</label>
+                  <input id="taskActor" placeholder="operator" />
+                </div>
+              </div>
+              <div class="actions">
+                <button id="fetchTaskBtn">查询任务</button>
+                <button id="fetchChildrenBtn">查询子任务</button>
+                <button id="executeTaskBtn">执行子任务</button>
+                <button id="executePlanBtn">执行计划</button>
+              </div>
+              <div id="taskSummary" class="panel-list"></div>
+              <details class="raw">
+                <summary>原始数据</summary>
+                <pre id="taskOutput" class="output"></pre>
+              </details>
+            </div>
+          </section>
+
+          <section class="view" id="view-approvals">
+            <div class="card">
+              <h3>创建审批</h3>
+              <div class="grid two">
+                <div>
+                  <label>任务 ID</label>
+                  <input id="approvalTaskId" placeholder="task_xxx" />
+                </div>
+                <div>
+                  <label>租户 ID</label>
+                  <input id="approvalTenant" placeholder="tenant_a" />
+                </div>
+                <div>
+                  <label>原因</label>
+                  <input id="approvalReason" placeholder="需要人工确认" />
+                </div>
+                <div>
+                  <label>申请人</label>
+                  <input id="approvalRequester" placeholder="ops_lead" />
+                </div>
+              </div>
+              <div class="actions">
+                <button id="createApprovalBtn">提交审批</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>审批决策</h3>
+              <div class="grid two">
+                <div>
+                  <label>审批单 ID</label>
+                  <input id="approvalId" placeholder="apr_xxx" />
+                </div>
+                <div>
+                  <label>审批人</label>
+                  <input id="approvalDecider" placeholder="manager" />
+                </div>
+                <div>
+                  <label>意见</label>
+                  <input id="approvalComment" placeholder="同意执行" />
+                </div>
+                <div class="checkbox">
+                  <label>
+                    <input type="checkbox" id="approvalApproved" />
+                    通过
+                  </label>
+                </div>
+              </div>
+              <div class="actions">
+                <button id="decideApprovalBtn">提交决策</button>
+                <button id="fetchApprovalBtn">查询审批</button>
+                <button id="fetchApprovalActionsBtn">查询审批动作</button>
+              </div>
+              <div id="approvalSummary" class="panel-list"></div>
+              <details class="raw">
+                <summary>原始数据</summary>
+                <pre id="approvalOutput" class="output"></pre>
+              </details>
+            </div>
+          </section>
+
+          <section class="view" id="view-reports">
+            <div class="card">
+              <h3>报告</h3>
+              <div class="grid two">
+                <div>
+                  <label>任务 ID</label>
+                  <input id="reportTaskId" placeholder="task_xxx" />
+                </div>
+                <div class="actions">
+                  <button id="fetchReportBtn">查询报告</button>
+                </div>
+              </div>
+              <div id="reportSummary" class="panel-list"></div>
+              <details class="raw">
+                <summary>原始数据</summary>
+                <pre id="reportOutput" class="output"></pre>
+              </details>
+            </div>
+          </section>
+
+          <section class="view" id="view-providers">
+            <div class="card">
+              <h3>工具健康</h3>
+              <div class="actions">
+                <button id="fetchProvidersBtn">查询工具状态</button>
+              </div>
+              <div id="providersSummary" class="panel-list"></div>
+              <details class="raw">
+                <summary>原始数据</summary>
+                <pre id="providersOutput" class="output"></pre>
+              </details>
+            </div>
+          </section>
+
+          <section class="view" id="view-settings">
+            <div class="card">
+              <h3>API 设置</h3>
+              <div class="grid two">
+                <div>
+                  <label>API 地址</label>
+                  <input id="apiBase" placeholder="https://api.example.com" />
+                </div>
+                <div>
+                  <label>默认操作者</label>
+                  <input id="defaultActor" placeholder="operator" />
+                </div>
+                <div>
+                  <label>API Key</label>
+                  <input id="apiKey" placeholder="X-API-Key" />
+                </div>
+                <div>
+                  <label>租户 ID</label>
+                  <input id="tenantId" placeholder="tenant_a" />
+                </div>
+                <div>
+                  <label>JWT Token</label>
+                  <input id="jwtToken" placeholder="Bearer token (可选)" />
+                </div>
+              </div>
+              <div class="actions">
+                <button id="saveSettingsBtn">保存设置</button>
+              </div>
+              <p class="hint">如果填写了 JWT，将优先使用 JWT 进行鉴权。</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="/static/console.js"></script>
+  </body>
+</html>

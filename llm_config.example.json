@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "provider": "volcengine_ark",
+  "api_key": "YOUR_API_KEY",
+  "base_url": "https://operator.las.cn-beijing.volces.com/api/v1",
+  "model": "doubao-seed-1-6-251015",
+  "timeout": 30,
+  "temperature": 0.3,
+  "max_tokens": 1024
+}
